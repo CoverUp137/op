@@ -170,38 +170,31 @@ jobs:
       if: env.UPLOAD_RELEASE == 'true' && !cancelled()
       run: |
         echo "release_tag=netcore-n60pro" >> $GITHUB_OUTPUT
-        echo "
-              
-            
-            1:  使用237大佬源码编译的高功率wifi固件，内核6.6
-            2： 补全dockerman依赖以及其他插件缺少的kmod依赖
-            3： 补全USB网络驱动
-            4:  增加istore软件商店，lucky，网络唤醒，unpn，ftp，一键分区等插件
-                魔法上网插件自行在  系统→软件包  内安装
-            5:  编译出来的插件和kmod依赖在底下package压缩包中自行查找{无需求可忽略}
-         
-         📝 设备: 磊科Netcore N60 Pro
-         
-         🧠 内存: 512MB/2GB
-         
-         💾 闪存: 128MB
-         
-         💻 架构: MediaTek MT7986A (Filogic 830)
+        cat >> release.txt <<EOF
+        ## 固件说明
 
-         📂 源码: $REPO_URL
+        1. 使用237大佬源码编译的高功率wifi固件，内核6.6
+        2. 补全dockerman依赖以及其他插件缺少的kmod依赖
+        3. 补全USB网络驱动
+        4. 增加istore软件商店，lucky，网络唤醒，unpn，ftp，一键分区等插件（魔法上网插件自行在 系统→软件包 内安装）
+        5. 编译出来的插件和kmod依赖在底下package压缩包中自行查找（无需求可忽略）
 
-         🌳 分支: $REPO_BRANCH
-
-         ⏱️ 编译时间: $(date +"%Y年%m月%d日 %H时%M分")
-
-         🌐 管理地址: 192.168.2.1
-
-         👤 用户名: root
-
-         🔒 密码: password (或空密码)" >> release.txt
+        | 项目 | 值 |
+        | --- | --- |
+        | 设备 | 磊科 Netcore N60 Pro |
+        | 内存 | 512MB/2GB |
+        | 闪存 | 128MB |
+        | 架构 | MediaTek MT7986A (Filogic 830) |
+        | 源码 | $REPO_URL |
+        | 分支 | $REPO_BRANCH |
+        | 内核 | 6.6 |
+        | 编译时间 | $(date +"%Y年%m月%d日 %H时%M分") |
+        | 管理地址 | 192.168.2.1 |
+        | 用户名 | root |
+        | 密码 | password (或空密码) |
+        EOF
         echo "status=success" >> $GITHUB_OUTPUT
 
-        
     - name: Upload firmware to release
       uses: softprops/action-gh-release@v1
       if: steps.tag.outputs.status == 'success' && !cancelled()

@@ -171,38 +171,29 @@ jobs:
       if: env.UPLOAD_RELEASE == 'true' && !cancelled()
       run: |
         echo "release_tag=netcore-n60pro-hanwckf" >> $GITHUB_OUTPUT
-        echo "
-              
-            
-            1:  使用hanwckf大佬源码编译的固件，有MTK硬件加速，内核5.4
-            2:  补全docker 依赖,添加USB网络驱动
-            3:  添加openclash,网络唤醒，store商店，lucky等插件
-            
-            
-            
-         
-         📝 设备: 磊科Netcore N60 Pro
-         
-         🧠 内存: 512MB/2GB
-         
-         💾 闪存: 128MB
-         
-         💻 架构: MediaTek MT7986A (Filogic 830)
+        cat >> release.txt <<EOF
+        ## 固件说明
 
-         📂 源码: $REPO_URL
+        1. 使用hanwckf大佬源码编译的固件，有MTK硬件加速，内核5.4
+        2. 补全docker依赖，添加USB网络驱动
+        3. 添加openclash，网络唤醒，store商店，lucky等插件
 
-         🌳 分支: $REPO_BRANCH
-
-         ⏱️ 编译时间: $(date +"%Y年%m月%d日 %H时%M分")
-
-         🌐 管理地址: 192.168.2.1
-
-         👤 用户名: root
-
-         🔒 密码: password (或空密码)" >> release.txt
+        | 项目 | 值 |
+        | --- | --- |
+        | 设备 | 磊科 Netcore N60 Pro |
+        | 内存 | 512MB/2GB |
+        | 闪存 | 128MB |
+        | 架构 | MediaTek MT7986A (Filogic 830) |
+        | 源码 | $REPO_URL |
+        | 分支 | $REPO_BRANCH |
+        | 内核 | 5.4 |
+        | 编译时间 | $(date +"%Y年%m月%d日 %H时%M分") |
+        | 管理地址 | 192.168.2.1 |
+        | 用户名 | root |
+        | 密码 | password (或空密码) |
+        EOF
         echo "status=success" >> $GITHUB_OUTPUT
 
-        
     - name: Upload firmware to release
       uses: softprops/action-gh-release@v1
       if: steps.tag.outputs.status == 'success' && !cancelled()
